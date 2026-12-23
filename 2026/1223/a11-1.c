@@ -13,9 +13,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-main(int argc, char *argv[])
+int main(int argc, char *argv[])
 {
-    if (argc != 2) {
-        fprintf("Usage: ./a.out temp unit\n");
-    } else if {}
+    double changed;
+    double temp;
+    if (argc != 3) {
+        fprintf(stderr, "Usage: ./a.out temp unit\n");
+        exit(1);
+    }
+    if ((argv[2][0] != 'C') && (argv[2][0] != 'F')) {
+        fprintf(stderr, "Error: bad unit %c\n", argv[2][0]);
+        exit(1);
+    }
+    temp = atof(argv[1]);
+    if (argv[2][0] == 'C') {
+        changed = temp * 1.8 + 32;
+        printf("%.1f %c = %.1f %c\n", temp, 'C', changed, 'F');
+    } else if (argv[2][0] == 'F') {
+        changed = (temp - 32) / 1.8;
+        printf("%.1f %c = %.1f %c\n", temp, 'F', changed, 'C');
+    }
+    return 0;
 }
