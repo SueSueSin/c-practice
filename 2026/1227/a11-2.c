@@ -21,8 +21,19 @@ int main()
     double D, x1, x2, p, q;
     printf("a b c: ");
     scanf("%lf %lf %lf", &a, &b, &c);
-    D = a * a - 4 * b * c;
+    D = b * b - 4 * a * c;
     if (D >  0) {
-        x1 = 
+        x1 = (-b + sqrt(D)) / (2 * a);
+        x2 = (-b - sqrt(D)) / (2 * a);
+        printf("x1 = %.3f\n", x1);
+        printf("x2 = %.3f\n", x2);
+    } else if (D == 0) {
+        x1 = - b / (2 * a);
+        printf("x = %.3f\n", x1);
+    } else {
+        p = - b / (2 * a);
+        q = sqrt(-D) / (2 * a);
+        printf("x = %.3f +/- %.3f i\n", p, q);
     }
+    return 0;
 }
