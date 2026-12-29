@@ -32,22 +32,43 @@ int main(int argc, char *argv[])
 {
     FILE *in, *out;
     char str[256];
+    int i = 0;
+    int str_count = 0;
+    int max_count = 0;
+    int i_max = -1;
+    int j = 0;
 
     if (argc != 3) {
         printf("Usage: ./a.out in out\n");
-    }
-    in = fopen("poem.txt", "r");
-    if (in == NULL) {
-        printf("Error: cannot open poem.txt\n");
         return -1;
     }
-    out = fopen("numbered.txt", "w")
+    in = fopen(argv[1], "r");
+    if (in == NULL) {
+        printf("Error: cannot open %s\n", argv[1]);
+        return -1;
+    }
+    out = fopen(argv[2], "w");
     if (out == NULL) {
-        printf("Error: cannot open.txt\n");
+        printf("Error: cannot open %s\n", argv[2]);
         return -1;
     }
     while (fgets(str, 256, in) != NULL) {
-        
+        fprintf(out, "%d : ", i + 1);
+        while (str[j] != '\n' ) {
+            fprintf(out, "%c", str[j]);
+            str_count++;
+            j++;
+        }
+        if (str_count > max_count) {
+            max_count = str_count;
+            i_max = i + 1;
+        }
+        fprintf(out, "\n");
+        str_count = 0;
+        i++;
     }
 
+    printf("Lines : %d\n",i + 1); 
+    printf("Longest : line %d (%d chars )\n", i_max, max_count);
+    return 0;
 }
