@@ -1,0 +1,5 @@
+APPLE : 120.50
+BANANA : 80.00
+ORANGE : 150.50
+Total : 351.00
+Average : 117.00

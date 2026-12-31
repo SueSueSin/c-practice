@@ -1,0 +1,3 @@
+apple 120.5
+banana 80.0
+orange 150.5
