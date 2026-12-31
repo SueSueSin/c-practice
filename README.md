@@ -14,3 +14,5 @@ I'll solve quizs of C language made by Gemini to score 10/10 in semester test!!
 
 - atof関数は、const char *型を受け取って、数値を出力する。
 - →だから　atof(argv[1])みたいにつかって大丈夫。
+
+### 12/30 a11-3.c
