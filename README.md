@@ -12,7 +12,11 @@ I'll solve quizs of C language made by Gemini to score 10/10 in semester test!!
 
 ### 12/23 a11-1.c
 
-- atof関数は、const char *型を受け取って、数値を出力する。
-- →だから　atof(argv[1])みたいにつかって大丈夫。
+- atof関数は、const char *型（"123"へのポインタ）を受け取って、その数値(123)を出力する。
+- だから　atof(argv[1])みたいにつかって大丈夫。
 
 ### 12/30 a11-3.c
+### 12/31 a11-4.c
+- fgetsは、\n来たら\0を入れる
+- for じゃなくてwhile使えば、j++が操作としてできる。
+- strlenを使おうと思ったら、\0を入れておけば、\0直前までを文字列として認識できる。
